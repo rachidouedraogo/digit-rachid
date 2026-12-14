@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Espace gérant — Burkina Digital Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== ÉCRAN DE CONNEXION ===== -->
+<div id="ecran-connexion" class="modal">
+  <div class="modal-contenu" style="max-width:380px;">
+    <h2>Espace gérant</h2>
+    <p class="sous-titre">Entrez le mot de passe administrateur pour continuer.</p>
+    <form id="formulaire-connexion">
+      <label style="display:block; margin-bottom:16px;">
+        Mot de passe
+        <input type="password" id="mot-de-passe" required
+               style="display:block; width:100%; margin-top:6px; padding:10px 12px; border:1px solid var(--ligne); border-radius:var(--rayon); font-family:inherit;" />
+      </label>
+      <p id="erreur-connexion" class="cache" style="color:var(--alerte); font-size:0.85rem; margin-bottom:12px;"></p>
+      <button type="submit" class="bouton bouton-plein bouton-large">Se connecter</button>
+    </form>
+  </div>
+</div>
+
+<div id="contenu-admin" class="cache">
+
+<header class="entete">
+  <div class="entete-barre conteneur">
+    <a href="index.html" class="marque">
+      <span class="marque-symbole">BDL</span>
+      <span class="marque-texte">Espace gérant</span>
+    </a>
+    <nav class="nav-principale">
+      <a href="index.html">← Retour à la plateforme</a>
+      <a href="#" id="bouton-deconnexion">Se déconnecter</a>
+    </nav>
+  </div>
+</header>
+
+<main class="admin-corps">
+  <section class="admin-panneau">
+    <h2>Vidéo de présentation</h2>
+    <p>Choisissez une vidéo MP4 (50 Mo maximum). Elle remplace l’ancienne.</p>
+    <input type="file" id="video-fichier" accept="video/mp4">
+    <button type="button" id="video-envoyer" class="bouton bouton-plein">Publier la vidéo</button>
+    <button type="button" id="video-retirer" class="bouton bouton-contour">Retirer la vidéo</button>
+    <p id="video-statut" role="status"></p>
+    <h2>Images et vidéos qui défilent</h2>
+    <p>8 maximum (images 5 Mo, vidéos MP4 50 Mo).</p>
+    <input type="file" id="diapo-fichiers" accept="image/jpeg,image/png,image/webp,video/mp4" multiple>
+    <div id="diapo-liste" class="diapo-liste"></div>
+    <h2>Images fixes</h2>
+    <input type="file" id="fixes-fichiers" accept="image/jpeg,image/png,image/webp" multiple>
+    <div id="fixes-liste" class="diapo-liste"></div>
+    <p id="diapo-statut" role="status"></p>
+    <h2>Accès, vidéos et abonnés</h2>
+    <button type="button" id="acces-actualiser" class="bouton bouton-contour">Afficher / actualiser</button>
+    <p id="acces-statut" role="status"></p>
+    <div id="acces-liste" class="admin-liste"></div>
+    <h3>Comptes inscrits</h3>
+    <div id="comptes-liste" class="admin-liste"></div>
+  </section>
+
+  <div class="admin-onglets">
+    <button class="admin-onglet actif" data-onglet="formations">Formations</button>
+    <button class="admin-onglet" data-onglet="commandes">Commandes</button>
+    <button class="admin-onglet" data-onglet="promo">Codes promo</button>
+    <button class="admin-onglet" data-onglet="tableau-de-bord">Tableau de bord</button>
+    <button class="admin-onglet" data-onglet="parametres">Paiement &amp; contact</button>
+  </div>
+
+  <!-- ===== ONGLET FORMATIONS ===== -->
+  <section id="panneau-formations" class="admin-panneau">
+    <p class="admin-note">
+      Ajoutez, modifiez ou supprimez vos formations (PDF, e-book ou vidéo). Tout est enregistré
+      directement sur le serveur, dans la base de données — vos formations restent identiques
+      quel que soit l'appareil ou le navigateur utilisé pour vous y connecter.
+    </p>
+    <div class="admin-actions-hautes">
+      <button id="ajouter-formation" class="bouton bouton-plein">+ Ajouter une formation</button>
+      <button id="reinitialiser-formations" class="bouton bouton-contour">↺ Réinitialiser les formations</button>
+    </div>
+    <div id="liste-admin" class="admin-liste"></div>
+  </section>
+
+  <!-- ===== ONGLET COMMANDES ===== -->
+  <section id="panneau-commandes" class="admin-panneau cache">
+    <p class="admin-note">
+      Toutes les commandes envoyées par vos clients sont enregistrées ici. Mettez à jour
+      le statut au fur et à mesure de votre suivi.
+    </p>
+    <div id="liste-commandes" class="admin-liste"></div>
+  </section>
+
+  <!-- ===== ONGLET CODES PROMO ===== -->
+  <section id="panneau-promo" class="admin-panneau cache">
+    <p class="admin-note">Créez des codes de réduction que vos clients saisiront au moment de la commande.</p>
+    <div class="parametres-groupe">
+      <h3>Créer un code promo</h3>
+      <form id="formulaire-promo" class="formulaire-promo">
+        <label>Code
+          <input type="text" id="nouveau-code" placeholder="Ex : BIENVENUE10" required />
+        </label>
+        <label>Type
+          <select id="nouveau-type-promo">
+            <option value="pourcentage">Pourcentage (%)</option>
+            <option value="montant">Montant fixe (FCFA)</option>
+          </select>
+        </label>
+        <label>Valeur
+          <input type="number" id="nouvelle-valeur-promo" placeholder="Ex : 10" required />
+        </label>
+        <button type="submit" class="bouton bouton-plein">+ Créer</button>
+      </form>
+    </div>
+    <div id="liste-promo" class="admin-liste"></div>
+  </section>
+
+  <!-- ===== ONGLET TABLEAU DE BORD ===== -->
+  <section id="panneau-tableau-de-bord" class="admin-panneau cache">
+    <div class="cartes-stats" id="cartes-stats"></div>
+    <div class="parametres-groupe">
+      <h3>Meilleures ventes</h3>
+      <div id="liste-meilleures-ventes"></div>
+    </div>
+  </section>
+
+  <!-- ===== ONGLET PARAMÈTRES ===== -->
+  <section id="panneau-parametres" class="admin-panneau cache">
+    <p class="admin-note">
+      Ces informations servent à générer les messages WhatsApp de commande et à afficher
+      vos coordonnées de paiement Mobile Money.
+    </p>
+
+    <div class="parametres-groupe">
+      <h3>Plateforme &amp; contact</h3>
+      <label>Nom de la plateforme
+        <input type="text" id="param-nom-site" />
+      </label>
+      <label>Accroche affichée en haut de la page
+        <input type="text" id="param-accroche" />
+      </label>
+      <label>Numéro WhatsApp (format international, sans + ni espace)
+        <input type="text" id="param-whatsapp" placeholder="Ex : 2250700000000" />
+      </label>
+    </div>
+
+    <div class="parametres-groupe">
+      <h3>Moyens de paiement</h3>
+      <div id="liste-moyens-admin"></div>
+    </div>
+
+    <button id="enregistrer-parametres" class="bouton bouton-plein">Enregistrer les paramètres</button>
+    <button id="reinitialiser-parametres" class="bouton bouton-contour">↺ Réinitialiser les paramètres</button>
+  </section>
+
+  <!-- Modèle caché pour une carte formation -->
+  <template id="modele-carte-admin">
+    <div class="admin-carte" data-id="">
+      <label>Titre de la formation
+        <input type="text" class="champ-titre" placeholder="Ex : Formation complète Facebook Ads" />
+      </label>
+      <label>Format
+        <select class="champ-type">
+          <option value="pdf">📄 PDF</option>
+          <option value="ebook">📘 E-book</option>
+          <option value="video">🎥 Vidéo complète</option>
+        </select>
+      </label>
+      <label>Prix (FCFA)
+        <input type="number" class="champ-prix" placeholder="Ex : 15000" />
+      </label>
+      <label>Niveau
+        <input type="text" class="champ-niveau" placeholder="Ex : Débutant" />
+      </label>
+      <label>Catégorie
+        <input type="text" class="champ-categorie" placeholder="Ex : Marketing Digital" />
+      </label>
+      <label>Durée / Pages
+        <input type="text" class="champ-duree" placeholder="Ex : 3h de vidéo / 40 pages" />
+      </label>
+      <label>Lien de l'image (couverture)
+        <input type="text" class="champ-image" placeholder="images/ma-formation.jpg" />
+      </label>
+      <label>Envoyer une couverture depuis votre ordinateur ou votre galerie
+        <input type="file" class="champ-upload-image" accept="image/*" />
+        <span class="statut-upload"></span>
+      </label>
+      <label>Lien d'aperçu vidéo (optionnel, YouTube/Vimeo à intégrer)
+        <input type="text" class="champ-apercu" placeholder="https://www.youtube.com/embed/..." />
+      </label>
+      <label class="pleine-largeur">Description
+        <textarea class="champ-description" placeholder="Description de la formation"></textarea>
+      </label>
+      <label class="pleine-largeur">Contenu / modules (un par ligne)
+        <textarea class="champ-modules" placeholder="Module 1 : ...&#10;Module 2 : ..."></textarea>
+      </label>
+      <div class="admin-carte-actions">
+        <button class="bouton-supprimer">🗑 Supprimer</button>
+      </div>
+    </div>
+  </template>
+
+</main>
+
+<footer class="pied"><p>Espace gérant — connexion protégée par mot de passe.</p></footer>
+
+</div>
+
+<script src="script.js"></script>
+<script src="admin.js"></script>
+<script src="admin-video.js"></script>
+</body>
+</html>

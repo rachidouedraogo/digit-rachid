@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Burkina Digital Learning — Formations digitales</title>
+
+<!-- Application installable (PWA) -->
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#07050b" />
+<link rel="icon" href="icones/icone-192.png" />
+<link rel="apple-touch-icon" href="icones/icone-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="DIP" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== BANDEAU D'INSTALLATION DE L'APPLICATION ===== -->
+<div id="bandeau-installation" class="bandeau-installation cache">
+  <span>📲 Installez Burkina Digital Learning sur votre téléphone pour un accès plus rapide.</span>
+  <div class="bandeau-installation-actions">
+    <button id="bouton-installer">Installer</button>
+    <button id="bouton-ignorer-installation" aria-label="Fermer">&times;</button>
+  </div>
+</div>
+
+<!-- ===== EN-TÊTE ===== -->
+<header class="entete">
+  <div class="entete-barre conteneur">
+    <button id="bouton-menu" class="bouton-menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+
+    <a href="#accueil" class="marque">
+      <img class="marque-logo" src="icones/icone-192.png" alt="" width="46" height="46">
+      <span class="marque-texte" id="nom-site">Burkina Digital Learning</span>
+    </a>
+
+    <nav class="nav-principale" id="nav-principale">
+      <a href="#formations">Formations</a>
+      <a href="#comment">Comment ça marche</a>
+      <a href="#temoignages">Témoignages</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <button id="bouton-panier" class="bouton-panier" aria-label="Ouvrir le panier">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 4h2l2.2 12.2a2 2 0 0 0 2 1.8h7.6a2 2 0 0 0 2-1.6L21 8H6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/>
+      </svg>
+      <span id="badge-panier" class="badge-panier cache">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== BANDEAU PRINCIPAL ===== -->
+<section id="accueil" class="heros">
+  <div class="conteneur heros-grille">
+    <div class="heros-texte">
+      <p class="heros-repere">Formations PDF · E-books · Vidéos complètes</p>
+      <p><button id="installer-mobile" class="bouton bouton-plein" type="button" hidden>📲 Installer sur votre mobile</button></p><p id="aide-installation" role="status"></p>
+<h1 id="accroche-titre">Apprenez à développer votre activité en ligne, à votre rythme.</h1>
+      <p class="heros-intro">
+        Des formations digitales claires et directement applicables : marketing de réseau,
+        réseaux sociaux, publicité en ligne et prospection. Accessibles en PDF, en e-book
+        ou en vidéo complète.
+      </p>
+      <div class="heros-actions">
+        <a href="#formations" class="bouton bouton-plein">Voir les formations</a>
+        <a href="#comment" class="bouton bouton-contour">Comment ça marche</a>
+      </div>
+    </div>
+    <div class="heros-media">
+      <video id="video-accueil" class="video-accueil" autoplay muted loop controls playsinline preload="metadata" hidden></video>
+      <button type="button" id="son" class="bouton bouton-plein" hidden>🔊 Activer le son</button>
+    </div>
+  </div>
+</section>
+
+<section class="vitrine conteneur">
+  <div id="diaporama" class="diaporama" hidden><div id="diapo"></div><button type="button" id="precedent" aria-label="Précédent">‹</button><button type="button" id="suivant" aria-label="Suivant">›</button></div>
+  <div id="images-fixes" class="images-fixes"></div>
+</section>
+
+<!-- ===== FILTRES ===== -->
+<section id="formations" class="filtres conteneur">
+  <h2>Toutes les formations</h2>
+  <div class="filtres-ligne">
+    <input type="search" id="recherche" placeholder="Rechercher une formation..." />
+    <select id="type-filtre">
+      <option value="">Tous les formats</option>
+      <option value="pdf">📄 PDF</option>
+      <option value="ebook">📘 E-book</option>
+      <option value="video">🎥 Vidéo complète</option>
+    </select>
+    <select id="categorie-filtre">
+      <option value="">Toutes les catégories</option>
+    </select>
+    <select id="tri-formations">
+      <option value="defaut">Trier : par défaut</option>
+      <option value="prix-asc">Prix croissant</option>
+      <option value="prix-desc">Prix décroissant</option>
+      <option value="nom">Nom (A → Z)</option>
+    </select>
+  </div>
+</section>
+
+<!-- ===== GRILLE DE FORMATIONS ===== -->
+<main class="conteneur">
+  <div id="liste-formations" class="formations-grille">
+    <p class="chargement">Chargement des formations…</p>
+  </div>
+</main>
+
+<!-- ===== COMMENT ÇA MARCHE ===== -->
+<section id="comment" class="etapes conteneur">
+  <h2>Comment ça marche</h2>
+  <ol class="etapes-liste">
+    <li><span class="etapes-numero">1</span><div><strong>Choisissez vos formations</strong><p>Ajoutez-les à votre panier depuis le catalogue.</p></div></li>
+    <li><span class="etapes-numero">2</span><div><strong>Renseignez vos coordonnées</strong><p>Nom, téléphone et email pour recevoir vos accès.</p></div></li>
+    <li><span class="etapes-numero">3</span><div><strong>Payez par Mobile Money</strong><p>Orange Money ou Moov Money.</p></div></li>
+    <li><span class="etapes-numero">4</span><div><strong>Recevez vos formations</strong><p>Confirmez sur WhatsApp, vos accès arrivent par email/WhatsApp.</p></div></li>
+  </ol>
+</section>
+
+<!-- ===== TÉMOIGNAGES ===== -->
+<section id="temoignages" class="temoignages">
+  <div class="conteneur">
+    <h2>Ce qu'en disent les apprenants</h2>
+    <p class="section-note">Exemples de témoignages — à remplacer par les retours de vos propres clients.</p>
+    <div class="temoignages-grille">
+      <blockquote class="temoignage">
+        <p>« La formation sur les réseaux sociaux m'a permis de structurer enfin mon contenu. Résultats visibles en trois semaines. »</p>
+        <footer>— Aïcha, entrepreneuse digitale</footer>
+      </blockquote>
+      <blockquote class="temoignage">
+        <p>« Le guide PDF sur TikTok est clair et va droit au but. J'ai enfin osé publier mes premières vidéos. »</p>
+        <footer>— Moussa, distributeur indépendant</footer>
+      </blockquote>
+      <blockquote class="temoignage">
+        <p>« L'e-book sur le marketing de réseau reprend les bases sans détour. Un bon point de départ pour toute mon équipe. »</p>
+        <footer>— Fatou, responsable d'équipe</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="faq conteneur">
+  <h2>Questions fréquentes</h2>
+  <div class="accordeon" id="accordeon-faq">
+    <div class="accordeon-item">
+      <button class="accordeon-question">Comment vais-je recevoir ma formation après le paiement ?<span>+</span></button>
+      <div class="accordeon-reponse"><p>Une fois votre commande envoyée et le paiement confirmé, vous recevez le lien ou le fichier de votre formation par email et/ou WhatsApp, selon vos préférences.</p></div>
+    </div>
+    <div class="accordeon-item">
+      <button class="accordeon-question">Quels moyens de paiement sont acceptés ?<span>+</span></button>
+      <div class="accordeon-reponse"><p>Orange Money et Moov Money. Le détail du numéro à utiliser s'affiche au moment de votre commande.</p></div>
+    </div>
+    <div class="accordeon-item">
+      <button class="accordeon-question">Puis-je suivre une formation vidéo sur mon téléphone ?<span>+</span></button>
+      <div class="accordeon-reponse"><p>Oui, toutes les formations vidéo sont consultables depuis un smartphone, une tablette ou un ordinateur.</p></div>
+    </div>
+    <div class="accordeon-item">
+      <button class="accordeon-question">Les formations sont-elles remboursables ?<span>+</span></button>
+      <div class="accordeon-reponse"><p>Contactez-nous directement sur WhatsApp en cas de problème avec votre commande, nous trouverons une solution au cas par cas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="contact">
+  <div class="conteneur contact-contenu">
+    <div>
+      <h2>Une question avant de commander ?</h2>
+      <p>Je réponds rapidement sur WhatsApp pour vous conseiller sur la formation la plus adaptée.</p>
+    </div>
+    <a id="whatsapp-contact-general" class="bouton bouton-whatsapp" href="#" target="_blank" rel="noopener">💬 Discuter sur WhatsApp</a>
+  </div>
+</section>
+
+<footer class="pied">
+  <p>© <span id="annee"></span> <span class="nom-site-pied">Burkina Digital Learning</span> — Formations digitales.</p>
+</footer>
+
+<!-- ===== PANIER ===== -->
+<div id="voile" class="voile cache"></div>
+
+<aside id="panier" class="panier cache" aria-label="Panier">
+  <div class="panier-entete">
+    <h2>Votre panier</h2>
+    <button id="fermer-panier" class="bouton-fermer" aria-label="Fermer">&times;</button>
+  </div>
+  <div id="panier-lignes" class="panier-lignes">
+    <p class="panier-vide">Votre panier est vide pour le moment.</p>
+  </div>
+  <div class="panier-pied">
+    <div class="panier-ligne-total"><span>Total</span><strong id="panier-sous-total">0 FCFA</strong></div>
+    <button id="bouton-commander" class="bouton bouton-plein bouton-large" disabled>Passer la commande</button>
+  </div>
+</aside>
+
+<!-- ===== FENÊTRE DE DÉTAIL FORMATION ===== -->
+<div id="modal-formation" class="modal cache">
+  <div class="modal-contenu modal-formation-contenu">
+    <button class="bouton-fermer fermer-modal-formation" aria-label="Fermer">&times;</button>
+    <div id="modal-media" class="modal-media"></div>
+    <span id="modal-type" class="etiquette-type"></span>
+    <h3 id="modal-titre"></h3>
+    <p id="modal-meta" class="modal-meta"></p>
+    <p id="modal-description"></p>
+    <div id="modal-modules" class="modal-modules"></div>
+    <p id="modal-prix" class="modal-prix"></p>
+    <button id="modal-ajouter" class="bouton bouton-plein bouton-large">Ajouter au panier</button>
+  </div>
+</div>
+
+<!-- ===== TUNNEL DE COMMANDE ===== -->
+<div id="modal-commande" class="modal cache">
+  <div class="modal-contenu modal-commande-contenu">
+    <button class="bouton-fermer fermer-modal-commande" aria-label="Fermer">&times;</button>
+
+    <div id="etape-informations" class="etape-commande">
+      <h2>Vos informations</h2>
+      <p class="sous-titre">Vos formations vous seront envoyées à ces coordonnées après confirmation du paiement.</p>
+      <form id="formulaire-commande">
+        <label>Nom complet
+          <input type="text" id="client-nom" required placeholder="Ex : Awa Koné" />
+        </label>
+        <label>Numéro de téléphone (WhatsApp)
+          <input type="tel" id="client-telephone" required placeholder="Ex : 07 00 00 00 00" />
+        </label>
+        <label>Adresse email
+          <input type="email" id="client-email" required placeholder="Ex : awa@email.com" />
+        </label>
+        <label>Note (optionnel)
+          <input type="text" id="client-note" placeholder="Ex : je préfère recevoir par WhatsApp" />
+        </label>
+
+        <h3>Moyen de paiement</h3>
+        <div id="liste-moyens-paiement" class="moyens-paiement"></div>
+
+        <h3>Code promo</h3>
+        <div class="ligne-code-promo">
+          <input type="text" id="code-promo" placeholder="Ex : BIENVENUE10" />
+          <button type="button" id="appliquer-code-promo" class="bouton bouton-contour">Appliquer</button>
+        </div>
+        <p id="message-code-promo" class="message-code-promo cache"></p>
+
+        <div class="recap-commande" id="recap-commande"></div>
+
+        <button type="submit" class="bouton bouton-plein bouton-large">Voir le récapitulatif</button>
+      </form>
+    </div>
+
+    <div id="etape-confirmation" class="etape-commande cache">
+      <h2>Commande prête à être envoyée</h2>
+      <p class="sous-titre">Vérifiez le récapitulatif, puis envoyez-le nous sur WhatsApp pour finaliser.</p>
+      <div id="recap-final" class="recap-final"></div>
+      <div id="bloc-instructions-paiement" class="instructions-paiement cache"></div>
+      <a id="lien-whatsapp-commande" class="bouton bouton-whatsapp bouton-large" target="_blank" rel="noopener">💬 Envoyer la commande sur WhatsApp</a>
+      <button id="retour-informations" class="bouton bouton-texte">← Modifier mes informations</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script src="nouveautes.js"></script>
+<script src="installer.js"></script>
+<script src="video.js"></script>
+</body>
+</html>
